@@ -1,0 +1,25 @@
+# Lab for network-segmentation-review: a four-zone lab under docker with
+# one deliberate drift, so the matrix-vs-wire diff has something to find.
+#
+# One-shot (from this directory):
+#   docker compose up -d
+#   # from the "user" vantage, run the movement-set probe (lab netns only):
+#   docker compose exec user sh -c "for t in mgmt server-vlan; do \\
+#     for p in 22 445 3389 5985 389; do \\
+#       timeout 1 sh -c \"echo > /dev/tcp/\$$t/\$$p\" 2>/dev/null && echo \$t,\$p,open || echo \$t,\$p,filtered; done; done" > probes.csv
+#   python3 ../v5-poc/network-segmentation-review-poc.py matrix.csv probes.csv
+#   docker compose down -v
+#
+# services:
+#   user:
+#     image: net-tools:latest            # the foothold vantage
+#   server-vlan:
+#     image: net-tools:latest            # listens on 445 AND (drift) 3389
+#   mgmt:
+#     image: net-tools:latest            # should be unreachable from user
+#
+# matrix.csv holds the claimed boundaries (src,dst,svc,claim). Expected:
+# one claim false via the deliberate 3389 drift; add an iptables rule on
+# the user container simulating stale-route reachability to mgmt and the
+# DENY claim fails too. Fix, re-probe, re-run -- the same POC is the
+# quarterly retest the drift clock demands.
