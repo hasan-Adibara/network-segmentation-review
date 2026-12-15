@@ -153,3 +153,14 @@ Point it at the client's matrix plus your movement-set probe export and the revi
 ---
 
 **Hasan Adibara** -- Pentest Team Lead (MTN Irancell), Red Team Operations, Web & Network Penetration Testing. PTES / OWASP / MITRE ATT&CK.
+
+## The senior layer
+
+### Where it breaks at scale
+Testing one path per policy pair is a sample; the senior surface is *policy-space coverage* — a segmentation claim is a matrix (source zone × destination zone × port × direction) and every untested cell is an assumption. At scale you generate the matrix from the firewall rulebase and the client's own architecture documents, then sample it adversarially: the cells the client marked "impossible" are where testing budget goes.
+
+### The advanced variant
+Three lines past connectivity tests: *return-path* testing (the egress filter that lets a zone reach out, and what that egress buys an attacker who owns the zone — DNS exfil, callback to staging), *implicit trust* testing (the backup network, the management VLAN, the replication path — segments that carry trust but no policy review), and temporal testing (rules that change with maintenance windows; test inside the window the change manager books). The advanced deliverable is the corrected matrix, not the pass/fail list.
+
+### The hand-off
+The rulebase source data is `firewall-rules-audit`; the architectural review that predicted the matrix is `dmz-architecture-review`; the pivot consequences of a successful path are `pivoting-labs`.
