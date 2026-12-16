@@ -154,9 +154,9 @@ Point it at the client's matrix plus your movement-set probe export and the revi
 
 **Hasan Adibara** -- Pentest Team Lead (MTN Irancell), Red Team Operations, Web & Network Penetration Testing. PTES / OWASP / MITRE ATT&CK.
 
-## The senior layer
+## The senior view
 
-### Where it breaks at scale
+### What stops working at scale
 Testing one path per policy pair is a sample; the senior surface is *policy-space coverage* — a segmentation claim is a matrix (source zone × destination zone × port × direction) and every untested cell is an assumption. At scale you generate the matrix from the firewall rulebase and the client's own architecture documents, then sample it adversarially: the cells the client marked "impossible" are where testing budget goes.
 
 ### The advanced variant
